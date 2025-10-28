@@ -17,7 +17,7 @@ public class SearchService {
     }
 
     public Collection<SearchResult> search(String query ) {
-        return storageService.getAllSearchables().stream()
+        return storageService.getAllSearchable().stream()
                 .map(SearchResult::fromSearchable)
                 .collect(Collectors.toList());
     }
