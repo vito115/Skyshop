@@ -41,11 +41,11 @@ public class BasketService {
         List<BasketItem> basketItems = basketProducts.entrySet().stream()
                 .map(entry ->{
                     UUID productId = entry.getKey();
-                    Integer quantuty = entry.getValue();
+                    Integer quantity = entry.getValue();
 
                     Optional<Product> productOpt = storageService.getProductById(productId);
 
-                    return productOpt.map(product -> new BasketItem(product, quantuty));
+                    return productOpt.map(product -> new BasketItem(product, quantity));
                 })
                 .filter(Optional::isPresent)
                 .map(Optional::get)
