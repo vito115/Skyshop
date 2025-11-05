@@ -61,12 +61,16 @@ public class StorageService {
         return Collections.unmodifiableCollection(productMap.values());
     }
 
-    public Collection<Searchable> getAllSearchables() {
-        List<Searchable> allSearchables = new ArrayList<>();
+    public Collection<Searchable> getAllSearchable() {
+        List<Searchable> allSearchable = new ArrayList<>();
 
-        allSearchables.addAll(productMap.values());
-        allSearchables.addAll(articleMap.values());
+        allSearchable.addAll(productMap.values());
+        allSearchable.addAll(articleMap.values());
 
-        return Collections.unmodifiableCollection(allSearchables);
+        return Collections.unmodifiableCollection(allSearchable);
+    }
+
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productMap.get(id));
     }
 }
